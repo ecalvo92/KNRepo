@@ -63,6 +63,19 @@ CREATE TABLE [dbo].[tPago](
 ) ON [PRIMARY]
 GO
 
+CREATE TABLE [dbo].[tPagoDetalle](
+	[IdDetallePago] [int] IDENTITY(1,1) NOT NULL,
+	[IdPago] [int] NOT NULL,
+	[IdLibro] [int] NOT NULL,
+	[Cantidad] [int] NOT NULL,
+	[Precio] [decimal](18, 2) NOT NULL,
+ CONSTRAINT [PK_tPagoDetalle] PRIMARY KEY CLUSTERED 
+(
+	[IdDetallePago] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
 CREATE TABLE [dbo].[tRol](
 	[IdRol] [int] IDENTITY(1,1) NOT NULL,
 	[NombreRol] [varchar](100) NOT NULL,
@@ -118,32 +131,71 @@ GO
 
 SET IDENTITY_INSERT [dbo].[tLibro] ON 
 GO
-INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (1, N'Superman on the Couch', N'Danny Fingeroth', N'Why are so many of the superhero myths tied up with loss, often violent, of parents or parental figures? What is the significance of the dual identity? What makes some superhuman figures "good" and others "evil"? Why are so many of the prime superheroes white and male? How has the superhero evolved over the course of the 20th and early 21st centuries? And how might the myths be changing? Why is it that the key superhero archetypes - Superman, Batman, Wonder Woman, Spider-Man, the X-Men - touch primal needs and experiences in everyone? Why has the superhero moved beyond the pages of comics into other media? All these topics, and more, are covered in this lively and original exploration of the reasons why the superhero - in comic books, films, and TV - is such a potent myth for our times and culture.>', N'https://books.google.com/books/content?id=lFIyvSxR_SkC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api', N'Comics & Graphic Novels', CAST(12000.00 AS Decimal(10, 2)), 1, 11)
+INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (1, N'Superman on the Couch', N'Danny Fingeroth', N'Why are so many of the superhero myths tied up with loss, often violent, of parents or parental figures? What is the significance of the dual identity? What makes some superhuman figures "good" and others "evil"? Why are so many of the prime superheroes white and male? How has the superhero evolved over the course of the 20th and early 21st centuries? And how might the myths be changing? Why is it that the key superhero archetypes - Superman, Batman, Wonder Woman, Spider-Man, the X-Men - touch primal needs and experiences in everyone? Why has the superhero moved beyond the pages of comics into other media? All these topics, and more, are covered in this lively and original exploration of the reasons why the superhero - in comic books, films, and TV - is such a potent myth for our times and culture.>', N'https://books.google.com/books/content?id=lFIyvSxR_SkC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api', N'Comics & Graphic Novels', CAST(12000.00 AS Decimal(10, 2)), 1, 7)
 GO
 INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (2, N'Percy Jackson and the Titan''s Curse (Book 3)', N'Rick Riordan J', N'The third book in the bestselling Percy Jackson and the Olympians series. Now with a new cover look! Discover the story behind the Disney+ series. HALF BOY - HALF GOD - ALL HERO. It''s not every day you find yourself in combat with a half-lion, half human. . . Percy Jackson has a lot on his plate. A powerful goddess has gone missing. The Greek gods are on the brink of war with the Titans. And there''s the minor threat of a mystery beast that could destroy Mount Olympus forever. This time, Percy''s going to need help and he''s found two powerful demigods for the job. . .There''s just the small problem of the prophecy. The one that has predicted not all of them will survive. But when you''re the son of a Greek god, it happens. Right?', N'https://tse4.mm.bing.net/th/id/OIP.9O7aQWJkHENJPnTqtwJ-PgHaKi?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', N'Juvenile Fictions', CAST(10000.00 AS Decimal(10, 2)), 1, 0)
 GO
-INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (3, N'Pirates of the Caribbean, Jack Sparrow', N'Rob Kidd', N'Meet Disney''s Jack Sparrow', N'https://es.web.img3.acsta.net/pictures/14/03/25/11/14/498694.jpg', N'Adventure stories, American', CAST(15000.00 AS Decimal(10, 2)), 1, 5)
+INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (3, N'Pirates of the Caribbean, Jack Sparrow', N'Rob Kidd', N'Meet Disney''s Jack Sparrow', N'https://es.web.img3.acsta.net/pictures/14/03/25/11/14/498694.jpg', N'Adventure stories, American', CAST(15000.00 AS Decimal(10, 2)), 1, 2)
 GO
-INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (4, N'Avengers vs. X-Men', N'Jason Aaron', N'Collects: AVX: VS #1-6, A-Babies vs. X-Babies #1. The Avengers vs. X-Men event spills over into the all-action Versus - offering extended, blow-by-blow accounts of fan-favorite matchups, as chronicled by an incredible array of comic-book talent! Unstoppable optic blasts meet immovable shield as Cyclops faces Captain America! It''s the ultimate grudge match as Thing grapples with Namor! Sparks fly as Iron Man clashes with Magneto! Love hurts as Black Panther battles Storm! Thrill to these bouts and more, served up by a titanic tag-team of Marvel''s biggest writers and artists. It''s Avengers vs. X-Men - ''nuff said!', N'https://books.google.com/books/content?id=cbI8AwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api', N'Comics & Graphic Novels', CAST(15000.00 AS Decimal(10, 2)), 1, 8)
+INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (4, N'Avengers vs. X-Men', N'Jason Aaron', N'Collects: AVX: VS #1-6, A-Babies vs. X-Babies #1. The Avengers vs. X-Men event spills over into the all-action Versus - offering extended, blow-by-blow accounts of fan-favorite matchups, as chronicled by an incredible array of comic-book talent! Unstoppable optic blasts meet immovable shield as Cyclops faces Captain America! It''s the ultimate grudge match as Thing grapples with Namor! Sparks fly as Iron Man clashes with Magneto! Love hurts as Black Panther battles Storm! Thrill to these bouts and more, served up by a titanic tag-team of Marvel''s biggest writers and artists. It''s Avengers vs. X-Men - ''nuff said!', N'https://books.google.com/books/content?id=cbI8AwAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api', N'Comics & Graphic Novels', CAST(15000.00 AS Decimal(10, 2)), 1, 5)
 GO
-INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (5, N'El enigma y el espejo', N'Jostein Gaarder', N'El singular encuentro en plenas fiestas navidenas entre Cecilia -una chica aburrida de estar en cama a causa de su enfermedad- y el pequeno Ariel -un enigmatico y curioso angel que desea conocer todo lo relativo a las personas- servira para que Cecilia, en un continuo intercambio de preguntas y respuestas con Ariel, acabe descubriendo, desde su propio cuarto, como es la vida fuera de la Tierra, que son los suenos, la imaginacion y hasta como es posible llegar a volar.Una vez mas, el autor de El mundo de Sofia sabe responder con inteligencia a las preguntas que todos alguna vez nos hicimos e incluso a aquellas que nunca nos habiamos hecho. El enigma y el espejo es, finalmente, un libro distinto, una invitacion a mirar sin miedo al otro lado del espejo.', N'https://books.google.com/books/content?id=-edaSAAACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api', N'Literary Collections', CAST(16500.00 AS Decimal(10, 2)), 1, 7)
+INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (5, N'El enigma y el espejo', N'Jostein Gaarder', N'El singular encuentro en plenas fiestas navidenas entre Cecilia -una chica aburrida de estar en cama a causa de su enfermedad- y el pequeno Ariel -un enigmatico y curioso angel que desea conocer todo lo relativo a las personas- servira para que Cecilia, en un continuo intercambio de preguntas y respuestas con Ariel, acabe descubriendo, desde su propio cuarto, como es la vida fuera de la Tierra, que son los suenos, la imaginacion y hasta como es posible llegar a volar.Una vez mas, el autor de El mundo de Sofia sabe responder con inteligencia a las preguntas que todos alguna vez nos hicimos e incluso a aquellas que nunca nos habiamos hecho. El enigma y el espejo es, finalmente, un libro distinto, una invitacion a mirar sin miedo al otro lado del espejo.', N'https://books.google.com/books/content?id=-edaSAAACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api', N'Literary Collections', CAST(16500.00 AS Decimal(10, 2)), 1, 4)
 GO
-INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (6, N'El mundo de Sofía', N'Jostein Gaarder', N'EL LIBRO QUE HA ENSEÑADO A PENSAR A TODA UNA GENERACIÓN Esta extraordinaria obra de divulgación que se ha convertido ya en una obra de culto aporta una coherente visión de conjunto sobre aquellos aspectos imprescindibles para comprender la historia de la filosofía occidental. El mundo de Sofía tiene el mérito de haber conjugado, acertadamente, rigor y amenidad en una narración donde una joven irá conociendo su propia identidad mientras descubre la capacidad humana de hacer preguntas.', N'https://books.google.com/books/content?id=FFsj4Lp9c_AC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api', N'Juvenile Fiction', CAST(13000.00 AS Decimal(10, 2)), 1, 5)
+INSERT [dbo].[tLibro] ([IdLibro], [Titulo], [Autor], [Sinopsis], [Portada], [Genero], [Precio], [Estado], [Inventario]) VALUES (6, N'El mundo de Sofía', N'Jostein Gaarder', N'EL LIBRO QUE HA ENSEÑADO A PENSAR A TODA UNA GENERACIÓN Esta extraordinaria obra de divulgación que se ha convertido ya en una obra de culto aporta una coherente visión de conjunto sobre aquellos aspectos imprescindibles para comprender la historia de la filosofía occidental. El mundo de Sofía tiene el mérito de haber conjugado, acertadamente, rigor y amenidad en una narración donde una joven irá conociendo su propia identidad mientras descubre la capacidad humana de hacer preguntas.', N'https://books.google.com/books/content?id=FFsj4Lp9c_AC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api', N'Juvenile Fiction', CAST(500.00 AS Decimal(10, 2)), 1, 0)
 GO
 SET IDENTITY_INSERT [dbo].[tLibro] OFF
 GO
 
 SET IDENTITY_INSERT [dbo].[tPago] ON 
 GO
-INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (1, CAST(N'2026-11-24T20:45:29.910' AS DateTime), 3, 3, CAST(37000.00 AS Decimal(18, 2)))
+INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (2, CAST(N'2026-12-08T18:44:08.420' AS DateTime), 3, 5, CAST(71500.00 AS Decimal(18, 2)))
 GO
-INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (2, CAST(N'2026-11-24T20:46:58.167' AS DateTime), 3, 1, CAST(10000.00 AS Decimal(18, 2)))
+INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (3, CAST(N'2026-12-08T18:46:27.213' AS DateTime), 3, 1, CAST(500.00 AS Decimal(18, 2)))
 GO
-INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (3, CAST(N'2026-11-24T20:47:08.517' AS DateTime), 3, 1, CAST(10000.00 AS Decimal(18, 2)))
+INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (4, CAST(N'2026-12-08T19:20:57.537' AS DateTime), 3, 1, CAST(12000.00 AS Decimal(18, 2)))
 GO
-INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (4, CAST(N'2026-11-24T20:47:27.613' AS DateTime), 1, 1, CAST(10000.00 AS Decimal(18, 2)))
+INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (5, CAST(N'2026-12-08T20:07:42.247' AS DateTime), 2, 2, CAST(17000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (6, CAST(N'2026-12-08T20:24:44.683' AS DateTime), 1, 1, CAST(15000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (7, CAST(N'2026-12-08T20:25:10.270' AS DateTime), 1, 1, CAST(12000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (8, CAST(N'2026-12-08T20:25:27.260' AS DateTime), 1, 1, CAST(500.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPago] ([IdPago], [FechaPago], [IdUsuario], [CantidadPagada], [TotalPagado]) VALUES (9, CAST(N'2026-12-08T20:27:04.143' AS DateTime), 1, 1, CAST(15000.00 AS Decimal(18, 2)))
 GO
 SET IDENTITY_INSERT [dbo].[tPago] OFF
+GO
+
+SET IDENTITY_INSERT [dbo].[tPagoDetalle] ON 
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (1, 2, 1, 1, CAST(12000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (2, 2, 3, 1, CAST(15000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (3, 2, 4, 1, CAST(15000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (4, 2, 5, 1, CAST(16500.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (5, 2, 6, 1, CAST(13000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (6, 3, 6, 1, CAST(500.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (7, 4, 1, 1, CAST(12000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (8, 5, 5, 1, CAST(16500.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (9, 5, 6, 1, CAST(500.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (10, 6, 3, 1, CAST(15000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (11, 7, 1, 1, CAST(12000.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (12, 8, 6, 1, CAST(500.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tPagoDetalle] ([IdDetallePago], [IdPago], [IdLibro], [Cantidad], [Precio]) VALUES (13, 9, 4, 1, CAST(15000.00 AS Decimal(18, 2)))
+GO
+SET IDENTITY_INSERT [dbo].[tPagoDetalle] OFF
 GO
 
 SET IDENTITY_INSERT [dbo].[tRol] ON 
@@ -196,6 +248,18 @@ GO
 ALTER TABLE [dbo].[tPago] CHECK CONSTRAINT [FK_tPago_tPago]
 GO
 
+ALTER TABLE [dbo].[tPagoDetalle]  WITH CHECK ADD  CONSTRAINT [FK_tPagoDetalle_tLibro] FOREIGN KEY([IdLibro])
+REFERENCES [dbo].[tLibro] ([IdLibro])
+GO
+ALTER TABLE [dbo].[tPagoDetalle] CHECK CONSTRAINT [FK_tPagoDetalle_tLibro]
+GO
+
+ALTER TABLE [dbo].[tPagoDetalle]  WITH CHECK ADD  CONSTRAINT [FK_tPagoDetalle_tPago] FOREIGN KEY([IdPago])
+REFERENCES [dbo].[tPago] ([IdPago])
+GO
+ALTER TABLE [dbo].[tPagoDetalle] CHECK CONSTRAINT [FK_tPagoDetalle_tPago]
+GO
+
 ALTER TABLE [dbo].[tUsuario]  WITH CHECK ADD  CONSTRAINT [FK_tUsuario_tRol] FOREIGN KEY([IdRol])
 REFERENCES [dbo].[tRol] ([IdRol])
 GO
@@ -214,6 +278,16 @@ BEGIN
 	INNER	JOIN tLibro L ON C.IdLibro = L.IdLibro
 	WHERE	C.IdUsuario = @IdUsuario
 	GROUP BY C.IdUsuario
+
+	DECLARE @Consecutivo INT = SCOPE_IDENTITY()
+
+	--generar el detalle del pago
+	INSERT INTO tPagoDetalle (IdPago,IdLibro,Cantidad,Precio)
+    SELECT	@Consecutivo, C.IdLibro, C.CantidadCarrito, L.Precio
+	FROM	tCarrito C
+	INNER	JOIN tLibro L ON C.IdLibro = L.IdLibro
+	WHERE	C.IdUsuario = @IdUsuario
+	GROUP BY C.IdUsuario, C.IdLibro, C.CantidadCarrito, L.Precio
 
 	--descontar el inventario
 	UPDATE	L
