@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comprobante de pago</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f6f8;padding:24px 0;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background-color:#ffffff;border-radius:8px;overflow:hidden;">
+                    <tr>
+                        <td style="background-color:#0b5cab;padding:24px;text-align:center;color:#ffffff;font-size:20px;font-weight:bold;">
+                            Comprobante de pago
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:32px 32px 8px 32px;color:#333333;font-size:16px;line-height:24px;">
+                            <p style="margin:0 0 16px 0;">Hola <strong>{{Nombre}}</strong>,</p>
+                            <p style="margin:0 0 16px 0;">Gracias por tu compra. Este es el resumen de tu pago; adjuntamos el comprobante en formato PDF.</p>
+                            <p style="margin:0 0 4px 0;"><strong>Factura #:</strong> {{IdPago}}</p>
+                            <p style="margin:0 0 4px 0;"><strong>Fecha:</strong> {{Fecha}}</p>
+                            <p style="margin:0 0 16px 0;"><strong>Libros comprados:</strong> {{Cantidad}}</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0 32px 8px 32px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;color:#333333;border-collapse:collapse;">
+                                <tr style="background-color:#f4f6f8;">
+                                    <th align="left" style="padding:8px;border-bottom:1px solid #dddddd;">Libro</th>
+                                    <th align="left" style="padding:8px;border-bottom:1px solid #dddddd;">Autor</th>
+                                    <th align="right" style="padding:8px;border-bottom:1px solid #dddddd;">Cant.</th>
+                                    <th align="right" style="padding:8px;border-bottom:1px solid #dddddd;">Precio</th>
+                                </tr>
+                                {{Filas}}
+                                <tr>
+                                    <td colspan="3" align="right" style="padding:12px 8px;font-weight:bold;">Total pagado</td>
+                                    <td align="right" style="padding:12px 8px;font-weight:bold;">&#8353; {{Total}}</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color:#f4f6f8;padding:16px 32px;color:#999999;font-size:12px;line-height:18px;text-align:center;">
+                            Conserva este correo como respaldo de tu compra.<br>
+                            &copy; {{Anio}}
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

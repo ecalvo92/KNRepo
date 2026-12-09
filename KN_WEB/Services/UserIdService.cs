@@ -74,7 +74,7 @@ namespace KN_WEB.Services
             catch { return null; }
         }
 
-        public async Task EnviarCorreo(string para, string asunto, string html)
+        public async Task EnviarCorreo(string para, string asunto, string html, byte[] adjunto = null, string nombreAdjunto = null)
         {
             var cuentaCorreo = "@gmail.com";
             var contrasenaCorreo = "";
@@ -82,11 +82,15 @@ namespace KN_WEB.Services
             if (string.IsNullOrEmpty(contrasenaCorreo))
                 return;
 
+            var cuerpo = new BodyBuilder { HtmlBody = html };
+            if (adjunto != null)
+                cuerpo.Attachments.Add(nombreAdjunto, adjunto, new ContentType("application", "pdf"));
+
             var mensaje = new MimeMessage();
             mensaje.From.Add(MailboxAddress.Parse(cuentaCorreo));
             mensaje.To.Add(MailboxAddress.Parse(para));
             mensaje.Subject = asunto;
-            mensaje.Body = new BodyBuilder { HtmlBody = html }.ToMessageBody();
+            mensaje.Body = cuerpo.ToMessageBody();
 
             using (var smtp = new SmtpClient())
             {

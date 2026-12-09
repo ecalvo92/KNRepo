@@ -62,6 +62,9 @@
     <Reference Include="MimeKit, Version=4.18.0.0, Culture=neutral, PublicKeyToken=bede1c8a46c66814, processorArchitecture=MSIL">
       <HintPath>..\packages\MimeKit.4.18.2\lib\net48\MimeKit.dll</HintPath>
     </Reference>
+    <Reference Include="PdfSharp, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\PdfSharp.1.50.5147\lib\net20\PdfSharp.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
@@ -210,6 +213,7 @@
     <Compile Include="Models\LibroApi.cs" />
     <Compile Include="Models\UsuarioModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\ComprobantePagoService.cs" />
     <Compile Include="Services\UserIdService.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -236,6 +240,7 @@
     <Content Include="assets\libs\bootstrap\js\bootstrap.bundle.min.js" />
     <Content Include="assets\libs\flatpickr\flatpickr.min.css" />
     <Content Include="assets\libs\flatpickr\flatpickr.min.js" />
+    <Content Include="assets\recursos\ComprobantePago.html" />
     <Content Include="assets\recursos\RecuperarContrasena.html" />
     <Content Include="EF\Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

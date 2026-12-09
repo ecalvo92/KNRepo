@@ -17,6 +17,7 @@ namespace KN_WEB.Controllers
     public class HomeController : Controller
     {
         UserIdService userIdService = new UserIdService();
+        ComprobantePagoService comprobanteService = new ComprobantePagoService();
 
         #region Inicio de Sesión
 
@@ -305,23 +306,55 @@ namespace KN_WEB.Controllers
         [HttpPost]
         [ValidarSesion]
         [ValidateAntiForgeryToken]
-        public ActionResult ProcesarPago()
+        public async Task<ActionResult> ProcesarPago()
         {
             var idUsuario = int.Parse(Session["IdUsuario"].ToString());
             var urlCarrito = Url.Action("Index", "Home") + "#carrito";
+
+            string correo, html;
+            byte[] pdf;
+            int idPago;
 
             try
             {
                 using (var context = new KN_BDEntities())
                 {
-                    context.ProcesarPago(idUsuario);
-                }
+                    var idPagoAnterior = context.tPago.Where(x => x.IdUsuario == idUsuario).Max(x => (int?)x.IdPago) ?? 0;
 
-                MostrarMensaje("success", "El pago se procesó correctamente.");
+                    context.ProcesarPago(idUsuario);
+
+                    var pago = context.tPago.Include("tUsuario").Include("tPagoDetalle.tLibro")
+                        .Where(x => x.IdUsuario == idUsuario && x.IdPago > idPagoAnterior)
+                        .OrderByDescending(x => x.IdPago)
+                        .FirstOrDefault();
+
+                    if (pago == null)
+                    {
+                        MostrarMensaje("warning", "No hay libros en el carrito para pagar.");
+                        return Redirect(urlCarrito);
+                    }
+
+                    idPago = pago.IdPago;
+                    correo = pago.tUsuario.CorreoElectronico;
+                    html = comprobanteService.GenerarHtml(pago);
+                    pdf = comprobanteService.GenerarPdf(pago);
+                }
             }
-            catch (System.Data.DataException ex)
+            catch (Exception ex)
             {
                 MostrarMensaje("error", "No se pudo procesar el pago. Inténtalo más tarde.");
+                userIdService.RegistrarError(ex.Message, RouteData.Values["controller"] + " - " + RouteData.Values["action"]);
+                return Redirect(urlCarrito);
+            }
+
+            try
+            {
+                await userIdService.EnviarCorreo(correo, "Comprobante de pago #" + idPago, html, pdf, "Comprobante-" + idPago + ".pdf");
+                MostrarMensaje("success", "El pago se procesó correctamente. Te enviamos el comprobante por correo.");
+            }
+            catch (Exception ex)
+            {
+                MostrarMensaje("warning", "El pago se procesó correctamente, pero no se pudo enviar el comprobante por correo.");
                 userIdService.RegistrarError(ex.Message, RouteData.Values["controller"] + " - " + RouteData.Values["action"]);
             }
 
