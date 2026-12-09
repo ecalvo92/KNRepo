@@ -18,6 +18,7 @@ namespace KN_WEB.EF
         public tLibro()
         {
             this.tCarrito = new HashSet<tCarrito>();
+            this.tPagoDetalle = new HashSet<tPagoDetalle>();
         }
     
         public int IdLibro { get; set; }
@@ -32,5 +33,7 @@ namespace KN_WEB.EF
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<tCarrito> tCarrito { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<tPagoDetalle> tPagoDetalle { get; set; }
     }
 }

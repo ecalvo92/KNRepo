@@ -49,6 +49,16 @@
           <Property Name="CantidadPagada" Type="int" Nullable="false" />
           <Property Name="TotalPagado" Type="decimal" Precision="18" Scale="2" Nullable="false" />
         </EntityType>
+        <EntityType Name="tPagoDetalle">
+          <Key>
+            <PropertyRef Name="IdDetallePago" />
+          </Key>
+          <Property Name="IdDetallePago" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdPago" Type="int" Nullable="false" />
+          <Property Name="IdLibro" Type="int" Nullable="false" />
+          <Property Name="Cantidad" Type="int" Nullable="false" />
+          <Property Name="Precio" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
         <EntityType Name="tRol">
           <Key>
             <PropertyRef Name="IdRol" />
@@ -104,6 +114,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_tPagoDetalle_tLibro">
+          <End Role="tLibro" Type="Self.tLibro" Multiplicity="1" />
+          <End Role="tPagoDetalle" Type="Self.tPagoDetalle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tLibro">
+              <PropertyRef Name="IdLibro" />
+            </Principal>
+            <Dependent Role="tPagoDetalle">
+              <PropertyRef Name="IdLibro" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tPagoDetalle_tPago">
+          <End Role="tPago" Type="Self.tPago" Multiplicity="1" />
+          <End Role="tPagoDetalle" Type="Self.tPagoDetalle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tPago">
+              <PropertyRef Name="IdPago" />
+            </Principal>
+            <Dependent Role="tPagoDetalle">
+              <PropertyRef Name="IdPago" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_tUsuario_tRol">
           <End Role="tRol" Type="Self.tRol" Multiplicity="1" />
           <End Role="tUsuario" Type="Self.tUsuario" Multiplicity="*" />
@@ -140,6 +174,7 @@
           <EntitySet Name="tError" EntityType="Self.tError" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tLibro" EntityType="Self.tLibro" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tPago" EntityType="Self.tPago" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tPagoDetalle" EntityType="Self.tPagoDetalle" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tRol" EntityType="Self.tRol" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tUsuario" EntityType="Self.tUsuario" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_tCarrito_tLibro" Association="Self.FK_tCarrito_tLibro">
@@ -153,6 +188,14 @@
           <AssociationSet Name="FK_tPago_tPago" Association="Self.FK_tPago_tPago">
             <End Role="tUsuario" EntitySet="tUsuario" />
             <End Role="tPago" EntitySet="tPago" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tPagoDetalle_tLibro" Association="Self.FK_tPagoDetalle_tLibro">
+            <End Role="tLibro" EntitySet="tLibro" />
+            <End Role="tPagoDetalle" EntitySet="tPagoDetalle" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tPagoDetalle_tPago" Association="Self.FK_tPagoDetalle_tPago">
+            <End Role="tPago" EntitySet="tPago" />
+            <End Role="tPagoDetalle" EntitySet="tPagoDetalle" />
           </AssociationSet>
           <AssociationSet Name="FK_tUsuario_tRol" Association="Self.FK_tUsuario_tRol">
             <End Role="tRol" EntitySet="tRol" />
@@ -187,6 +230,7 @@
           <Property Name="Estado" Type="Boolean" Nullable="false" />
           <Property Name="Inventario" Type="Int32" Nullable="false" />
           <NavigationProperty Name="tCarrito" Relationship="KN_BDModel.FK_tCarrito_tLibro" FromRole="tLibro" ToRole="tCarrito" />
+          <NavigationProperty Name="tPagoDetalle" Relationship="KN_BDModel.FK_tPagoDetalle_tLibro" FromRole="tLibro" ToRole="tPagoDetalle" />
         </EntityType>
         <EntityType Name="tRol">
           <Key>
@@ -265,6 +309,15 @@
           <FunctionImport Name="ProcesarPago">
           <Parameter Name="IdUsuario" Mode="In" Type="Int32" />
           </FunctionImport>
+          <EntitySet Name="tPagoDetalle" EntityType="KN_BDModel.tPagoDetalle" />
+          <AssociationSet Name="FK_tPagoDetalle_tLibro" Association="KN_BDModel.FK_tPagoDetalle_tLibro">
+            <End Role="tLibro" EntitySet="tLibro" />
+            <End Role="tPagoDetalle" EntitySet="tPagoDetalle" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tPagoDetalle_tPago" Association="KN_BDModel.FK_tPagoDetalle_tPago">
+            <End Role="tPago" EntitySet="tPago" />
+            <End Role="tPagoDetalle" EntitySet="tPagoDetalle" />
+          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="sp_IniciarSesionUsuario_Result">
           <Property Type="Int32" Name="IdUsuario" Nullable="false" />
@@ -322,6 +375,7 @@
           <Property Name="CantidadPagada" Type="Int32" Nullable="false" />
           <Property Name="TotalPagado" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
           <NavigationProperty Name="tUsuario" Relationship="KN_BDModel.FK_tPago_tPago" FromRole="tPago" ToRole="tUsuario" />
+          <NavigationProperty Name="tPagoDetalle" Relationship="KN_BDModel.FK_tPagoDetalle_tPago" FromRole="tPago" ToRole="tPagoDetalle" />
         </EntityType>
         <Association Name="FK_tPago_tPago">
           <End Type="KN_BDModel.tUsuario" Role="tUsuario" Multiplicity="1" />
@@ -332,6 +386,42 @@
             </Principal>
             <Dependent Role="tPago">
               <PropertyRef Name="IdUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tPagoDetalle">
+          <Key>
+            <PropertyRef Name="IdDetallePago" />
+          </Key>
+          <Property Name="IdDetallePago" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdPago" Type="Int32" Nullable="false" />
+          <Property Name="IdLibro" Type="Int32" Nullable="false" />
+          <Property Name="Cantidad" Type="Int32" Nullable="false" />
+          <Property Name="Precio" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <NavigationProperty Name="tLibro" Relationship="KN_BDModel.FK_tPagoDetalle_tLibro" FromRole="tPagoDetalle" ToRole="tLibro" />
+          <NavigationProperty Name="tPago" Relationship="KN_BDModel.FK_tPagoDetalle_tPago" FromRole="tPagoDetalle" ToRole="tPago" />
+        </EntityType>
+        <Association Name="FK_tPagoDetalle_tLibro">
+          <End Type="KN_BDModel.tLibro" Role="tLibro" Multiplicity="1" />
+          <End Type="KN_BDModel.tPagoDetalle" Role="tPagoDetalle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tLibro">
+              <PropertyRef Name="IdLibro" />
+            </Principal>
+            <Dependent Role="tPagoDetalle">
+              <PropertyRef Name="IdLibro" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tPagoDetalle_tPago">
+          <End Type="KN_BDModel.tPago" Role="tPago" Multiplicity="1" />
+          <End Type="KN_BDModel.tPagoDetalle" Role="tPagoDetalle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tPago">
+              <PropertyRef Name="IdPago" />
+            </Principal>
+            <Dependent Role="tPagoDetalle">
+              <PropertyRef Name="IdPago" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -427,6 +517,17 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <FunctionImportMapping FunctionImportName="ProcesarPago" FunctionName="KN_BDModel.Store.ProcesarPago" />
+          <EntitySetMapping Name="tPagoDetalle">
+            <EntityTypeMapping TypeName="KN_BDModel.tPagoDetalle">
+              <MappingFragment StoreEntitySet="tPagoDetalle">
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="Cantidad" ColumnName="Cantidad" />
+                <ScalarProperty Name="IdLibro" ColumnName="IdLibro" />
+                <ScalarProperty Name="IdPago" ColumnName="IdPago" />
+                <ScalarProperty Name="IdDetallePago" ColumnName="IdDetallePago" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

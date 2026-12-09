@@ -14,6 +14,12 @@ namespace KN_WEB.EF
     
     public partial class tPago
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public tPago()
+        {
+            this.tPagoDetalle = new HashSet<tPagoDetalle>();
+        }
+    
         public int IdPago { get; set; }
         public System.DateTime FechaPago { get; set; }
         public int IdUsuario { get; set; }
@@ -21,5 +27,7 @@ namespace KN_WEB.EF
         public decimal TotalPagado { get; set; }
     
         public virtual tUsuario tUsuario { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<tPagoDetalle> tPagoDetalle { get; set; }
     }
 }

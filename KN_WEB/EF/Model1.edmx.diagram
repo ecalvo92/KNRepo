@@ -15,6 +15,9 @@
         <AssociationConnector Association="KN_BDModel.FK_tCarrito_tUsuario" />
         <EntityTypeShape EntityType="KN_BDModel.tPago" Width="1.5" PointX="5.25" PointY="0.75" />
         <AssociationConnector Association="KN_BDModel.FK_tPago_tPago" />
+        <EntityTypeShape EntityType="KN_BDModel.tPagoDetalle" Width="1.5" PointX="7.5" PointY="3.125" />
+        <AssociationConnector Association="KN_BDModel.FK_tPagoDetalle_tLibro" />
+        <AssociationConnector Association="KN_BDModel.FK_tPagoDetalle_tPago" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

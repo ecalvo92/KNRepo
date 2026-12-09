@@ -33,6 +33,7 @@ namespace KN_WEB.EF
         public virtual DbSet<tUsuario> tUsuario { get; set; }
         public virtual DbSet<tCarrito> tCarrito { get; set; }
         public virtual DbSet<tPago> tPago { get; set; }
+        public virtual DbSet<tPagoDetalle> tPagoDetalle { get; set; }
     
         public virtual ObjectResult<sp_IniciarSesionUsuario_Result> sp_IniciarSesionUsuario(string correoElectronico, string contrasenna)
         {

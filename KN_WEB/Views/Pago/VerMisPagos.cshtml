@@ -1,0 +1,74 @@
+﻿@model List<KN_WEB.EF.tPago>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Pagos</h1>
+        <p class="page-subtitle">Consulta y administra los pagos realizados</p>
+    </div>
+</div>
+
+<div class="table-card-custom">
+    <div class="table-responsive p-3">
+        <table id="tablaPagos" class="table-custom w-100">
+            <thead>
+                <tr>
+                    <th># Factura</th>
+                    <th>Fecha</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var libro in Model)
+                {
+                    <tr>
+                        <td>@libro.IdPago</td>
+                        <td>@libro.FechaPago.ToString("dd/MM/yyyy hh:mm tt")</td>
+                        <td>@libro.CantidadPagada</td>
+                        <td class="text-end">₡ @libro.TotalPagado.ToString("N2")</td>
+                        <td class="text-center">
+
+                            <a class="btn btn-dark btn-detalle-pago" data-id="@libro.IdPago" data-url="@Url.Action("VerDetallePago", "Pago", new { idPago = libro.IdPago })"><i class="bi bi-search"></i></a>
+                            
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="modalDetallePago" tabindex="-1" aria-labelledby="modalDetallePagoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalDetallePagoLabel">Detalle del pago # <span id="detallePagoId"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" id="detallePagoError">Se presentó un error, consulte con el administrador.</div>
+                <div class="table-responsive">
+                    <table id="tablaDetallePago" class="table-custom w-100">
+                        <thead>
+                            <tr>
+                                <th>Libro</th>
+                                <th>Autor</th>
+                                <th class="text-end">Cantidad</th>
+                                <th class="text-end">Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/js/consultarPagos.js"></script>
+}
