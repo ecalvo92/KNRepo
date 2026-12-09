@@ -1,8 +1,72 @@
 ﻿
+@using System.Web.Helpers
+@model KN_WEB.Models.MonitorModel
 @{
     ViewBag.Title = "Monitor";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>Monitor</h2>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Monitor</h1>
+        <p class="page-subtitle">Resumen de las ventas realizadas</p>
+    </div>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-danger">@ViewBag.Message</div>
+}
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <div class="card card-stat">
+            <p class="stat-label">Libros vendidos</p>
+            <div class="stat-value">@Model.LibrosVendidos.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-stat">
+            <p class="stat-label">Total recaudado</p>
+            <div class="stat-value">₡ @Model.TotalRecaudado.ToString("N2")</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Clientes más frecuentes</h5>
+            </div>
+            @if (Model.TopClientes.Count == 0)
+            {
+                <p class="mb-0">Aún no hay pagos registrados.</p>
+            }
+            else
+            {
+                <div id="grafico-clientes" data-items="@Json.Encode(Model.TopClientes)" data-serie="Pagos realizados"></div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Libros más vendidos</h5>
+            </div>
+            @if (Model.TopLibros.Count == 0)
+            {
+                <p class="mb-0">Aún no hay libros vendidos.</p>
+            }
+            else
+            {
+                <div id="grafico-libros" data-items="@Json.Encode(Model.TopLibros)" data-serie="Unidades vendidas"></div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/js/monitor.js"></script>
+}
 

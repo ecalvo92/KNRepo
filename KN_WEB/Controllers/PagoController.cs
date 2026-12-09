@@ -17,13 +17,14 @@ namespace KN_WEB.Controllers
         [HttpGet]
         public ActionResult VerMisPagos()
         {
+            var idUsuario = int.Parse(Session["IdUsuario"].ToString());
             var pagos = new List<tPago>();
 
             try
             {
                 using (var context = new KN_BDEntities())
                 {
-                    pagos = context.tPago.ToList();
+                    pagos = context.tPago.Where(x => x.IdUsuario == idUsuario).ToList();
                 }
             }
             catch (Exception ex)
