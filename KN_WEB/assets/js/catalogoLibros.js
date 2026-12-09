@@ -2,6 +2,16 @@
     'use strict';
 
     const catalogo = document.getElementById('catalogo-libros');
+
+    if (catalogo.dataset.mensaje) {
+        Swal.fire({
+            icon: catalogo.dataset.tipoMensaje || 'info',
+            text: catalogo.dataset.mensaje,
+            confirmButtonText: 'Aceptar',
+            confirmButtonColor: '#212529'
+        });
+    }
+
     const tarjetas = Array.from(catalogo.querySelectorAll('.catalogo-tarjeta'));
 
     catalogo.querySelectorAll('.catalogo-portada img').forEach(function (imagen) {

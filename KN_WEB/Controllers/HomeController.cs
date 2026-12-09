@@ -265,12 +265,13 @@ namespace KN_WEB.Controllers
                         var items = context.tCarrito.Where(x => x.IdUsuario == idUsuario && x.IdLibro == idLibro);
                         context.tCarrito.RemoveRange(items);
                         context.SaveChanges();
+                        MostrarMensaje("success", "Libro quitado del carrito.");
                     }
                     else
                     {
                         if (!context.tLibro.Any(x => x.IdLibro == idLibro && x.Estado && x.Inventario > 0))
                         {
-                            TempData["ErrorCarrito"] = "Este libro ya no está disponible.";
+                            MostrarMensaje("warning", "Este libro ya no está disponible.");
                             return Redirect(urlCarrito);
                         }
 
@@ -285,12 +286,16 @@ namespace KN_WEB.Controllers
                             });
                             context.SaveChanges();
                         }
+
+                        MostrarMensaje("success", "Libro agregado al carrito.");
                     }
                 }
             }
             catch (System.Data.DataException ex)
             {
-                TempData["ErrorCarrito"] = "No se pudo agregar el libro. Inténtalo más tarde.";
+                MostrarMensaje("error", quitar
+                    ? "No se pudo quitar el libro. Inténtalo más tarde."
+                    : "No se pudo agregar el libro. Inténtalo más tarde.");
                 userIdService.RegistrarError(ex.Message, RouteData.Values["controller"] + " - " + RouteData.Values["action"]);
             }
 
@@ -311,14 +316,22 @@ namespace KN_WEB.Controllers
                 {
                     context.ProcesarPago(idUsuario);
                 }
+
+                MostrarMensaje("success", "El pago se procesó correctamente.");
             }
             catch (System.Data.DataException ex)
             {
-                TempData["ErrorCarrito"] = "No se pudo agregar el libro. Inténtalo más tarde.";
+                MostrarMensaje("error", "No se pudo procesar el pago. Inténtalo más tarde.");
                 userIdService.RegistrarError(ex.Message, RouteData.Values["controller"] + " - " + RouteData.Values["action"]);
             }
 
             return Redirect(urlCarrito);
+        }
+
+        private void MostrarMensaje(string tipo, string mensaje)
+        {
+            TempData["TipoMensaje"] = tipo;
+            TempData["Mensaje"] = mensaje;
         }
         
     }

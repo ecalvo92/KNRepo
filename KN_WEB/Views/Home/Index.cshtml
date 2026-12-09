@@ -4,10 +4,11 @@
 @model KN_WEB.Models.CatalogoLibrosModel
 @{
     var idsEnCarrito = new HashSet<int>(Model.Carrito.Select(libro => libro.IdLibro));
-    var errorCarrito = TempData["ErrorCarrito"] as string;
+    var mensaje = TempData["Mensaje"] as string;
+    var tipoMensaje = TempData["TipoMensaje"] as string;
 }
 
-<main class="catalogo-libros" id="catalogo-libros">
+<main class="catalogo-libros" id="catalogo-libros" data-mensaje="@mensaje" data-tipo-mensaje="@tipoMensaje">
 
     @if (ViewBag.Message != null)
     {
@@ -79,10 +80,6 @@
 
     <section class="catalogo-resumen" id="carrito" tabindex="-1" aria-labelledby="carrito-titulo">
         <h2 id="carrito-titulo">Tu carrito</h2>
-        @if (errorCarrito != null)
-        {
-            <p class="alert alert-warning" role="alert">@errorCarrito</p>
-        }
         @if (ViewBag.Message != null)
         {
             <p>No se pudo consultar tu selección.</p>
